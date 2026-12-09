@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Raw dataset (auto-downloaded via src/data.py)
+data/raw/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Note: artifacts/ is intentionally tracked so Streamlit Community Cloud boots instantly

@@ -1,0 +1,3 @@
+# Unified 1–5 Rating Scale for Hybrid Blending and Cold-Start Ramp
+
+Content-Based Filtering predicts ratings on the 1.0–5.0 scale via a TF-IDF genre-similarity weighted average of the user's rated movies rather than returning raw `[0, 1]` cosine similarities. This lets Item-Item CF, SVD, Content-Based, and the Weighted Hybrid (`α · r̂_cf + (1 - α) · r̂_cb`) share a single scale for both error metrics (RMSE/MAE) and Top-10 ranking without ad-hoc score normalization. For Cold-Start Users with zero ratings, ranking falls back to Genre Match Score tie-broken by Bayesian-smoothed community rating, and `α_eff = α · min(1, n_ratings / 5)` ramps smoothly into the hybrid model as session ratings arrive.

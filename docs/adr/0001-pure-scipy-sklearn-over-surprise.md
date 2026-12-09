@@ -1,0 +1,3 @@
+# Pure NumPy/SciPy/scikit-learn over scikit-surprise
+
+The project proposal lists `scikit-surprise` as a tentative library, but we implement Item-Item Collaborative Filtering and SVD directly with `NumPy`, `SciPy`, and `scikit-learn` (persisted via `Joblib`). `scikit-surprise` requires compiling Cython extensions that frequently fail on Python 3.14 on Windows and on Streamlit Community Cloud runtimes. Using standard scientific Python libraries guarantees reproducible installs across local development, Google Colab, and Streamlit Community Cloud while keeping the recommendation math transparent and easy to inspect.

@@ -1,0 +1,175 @@
+{
+  "dataset": {
+    "name": "MovieLens 100K",
+    "n_users": 943,
+    "n_movies": 1682,
+    "n_ratings_total": 100000,
+    "n_ratings_train": 80000,
+    "n_ratings_test": 20000
+  },
+  "protocol": {
+    "split": "per_user_temporal_80_20",
+    "k": 10,
+    "relevance_threshold": 4.0,
+    "ranking_scope": "full_candidate_pool"
+  },
+  "tuning": {
+    "best_alpha": 0.9,
+    "best_svd_factors": 15,
+    "alpha_curve": [
+      {
+        "alpha": 0.0,
+        "rmse": 1.0632,
+        "mae": 0.8437,
+        "precision_at_k": 0.0087,
+        "recall_at_k": 0.0093,
+        "f1_at_k": 0.0075,
+        "ndcg_at_k": 0.0113
+      },
+      {
+        "alpha": 0.1,
+        "rmse": 1.0473,
+        "mae": 0.8308,
+        "precision_at_k": 0.0113,
+        "recall_at_k": 0.0136,
+        "f1_at_k": 0.0103,
+        "ndcg_at_k": 0.0161
+      },
+      {
+        "alpha": 0.2,
+        "rmse": 1.0326,
+        "mae": 0.8191,
+        "precision_at_k": 0.0143,
+        "recall_at_k": 0.0168,
+        "f1_at_k": 0.013,
+        "ndcg_at_k": 0.0209
+      },
+      {
+        "alpha": 0.3,
+        "rmse": 1.0194,
+        "mae": 0.8085,
+        "precision_at_k": 0.022,
+        "recall_at_k": 0.0254,
+        "f1_at_k": 0.0196,
+        "ndcg_at_k": 0.0292
+      },
+      {
+        "alpha": 0.4,
+        "rmse": 1.0076,
+        "mae": 0.7989,
+        "precision_at_k": 0.0291,
+        "recall_at_k": 0.0343,
+        "f1_at_k": 0.026,
+        "ndcg_at_k": 0.0389
+      },
+      {
+        "alpha": 0.5,
+        "rmse": 0.9973,
+        "mae": 0.7905,
+        "precision_at_k": 0.0355,
+        "recall_at_k": 0.0415,
+        "f1_at_k": 0.0319,
+        "ndcg_at_k": 0.0465
+      },
+      {
+        "alpha": 0.6,
+        "rmse": 0.9886,
+        "mae": 0.7834,
+        "precision_at_k": 0.0374,
+        "recall_at_k": 0.0427,
+        "f1_at_k": 0.0333,
+        "ndcg_at_k": 0.0496
+      },
+      {
+        "alpha": 0.7,
+        "rmse": 0.9814,
+        "mae": 0.7775,
+        "precision_at_k": 0.0384,
+        "recall_at_k": 0.0447,
+        "f1_at_k": 0.0343,
+        "ndcg_at_k": 0.0513
+      },
+      {
+        "alpha": 0.8,
+        "rmse": 0.9759,
+        "mae": 0.7728,
+        "precision_at_k": 0.0391,
+        "recall_at_k": 0.048,
+        "f1_at_k": 0.0353,
+        "ndcg_at_k": 0.0521
+      },
+      {
+        "alpha": 0.9,
+        "rmse": 0.972,
+        "mae": 0.7693,
+        "precision_at_k": 0.0388,
+        "recall_at_k": 0.0484,
+        "f1_at_k": 0.0354,
+        "ndcg_at_k": 0.0521
+      },
+      {
+        "alpha": 1.0,
+        "rmse": 0.9698,
+        "mae": 0.7671,
+        "precision_at_k": 0.0379,
+        "recall_at_k": 0.0469,
+        "f1_at_k": 0.0345,
+        "ndcg_at_k": 0.0508
+      }
+    ]
+  },
+  "models": [
+    {
+      "model": "Item-Item CF",
+      "rmse": 0.986,
+      "mae": 0.7784,
+      "precision_at_k": 0.0502,
+      "recall_at_k": 0.048,
+      "f1_at_k": 0.0413,
+      "ndcg_at_k": 0.0594,
+      "k": 10,
+      "relevance_threshold": 4.0,
+      "evaluated_users": 906,
+      "evaluated_ratings": 20000
+    },
+    {
+      "model": "SVD (Matrix Factorization)",
+      "rmse": 0.9986,
+      "mae": 0.7905,
+      "precision_at_k": 0.0532,
+      "recall_at_k": 0.0484,
+      "f1_at_k": 0.0427,
+      "ndcg_at_k": 0.0659,
+      "k": 10,
+      "relevance_threshold": 4.0,
+      "evaluated_users": 906,
+      "evaluated_ratings": 20000
+    },
+    {
+      "model": "Content-Based (TF-IDF)",
+      "rmse": 1.1222,
+      "mae": 0.8925,
+      "precision_at_k": 0.0075,
+      "recall_at_k": 0.0068,
+      "f1_at_k": 0.0062,
+      "ndcg_at_k": 0.0098,
+      "k": 10,
+      "relevance_threshold": 4.0,
+      "evaluated_users": 906,
+      "evaluated_ratings": 20000
+    },
+    {
+      "model": "Weighted Hybrid",
+      "rmse": 0.9906,
+      "mae": 0.7829,
+      "precision_at_k": 0.0509,
+      "recall_at_k": 0.0479,
+      "f1_at_k": 0.0418,
+      "ndcg_at_k": 0.0606,
+      "k": 10,
+      "relevance_threshold": 4.0,
+      "evaluated_users": 906,
+      "evaluated_ratings": 20000
+    }
+  ]
+}
